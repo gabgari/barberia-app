@@ -1,7 +1,7 @@
-# Barbería
+# Administrador Barbershop
 
-Página de presentación de **Barbería**, agenda de citas para barberías: https://gabgari.github.io/barberia-app/
+Página de presentación: https://gabgari.github.io/barberia-app/
 
 Este repositorio contiene solo la página, no el software.
 
-Tipografías Big Shoulders Display y Hanken Grotesk (SIL OFL 1.1). Voz del video: Sabina, de Windows.
+Créditos: tipografía Mona Sans (SIL OFL 1.1), three.js (MIT), voz Kokoro-82M (Apache 2.0). El beat del video es original.

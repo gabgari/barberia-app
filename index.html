@@ -3,54 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbería · Agenda de citas para barberías</title>
-<meta name="description" content="Tus clientes agendan desde su celular y tú ves el día completo en una pantalla.">
-<meta name="theme-color" content="#0e0e0e">
+<title>Administrador Barbershop</title>
+<meta name="description" content="La agenda de tu barbería en el celular. Tus clientes apartan su lugar y tú ves el día completo.">
+<meta name="theme-color" content="#e9ebee">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Barbería · Agenda de citas para barberías">
-<meta property="og:description" content="Tus clientes agendan desde su celular y tú ves el día completo en una pantalla.">
+<meta property="og:title" content="Administrador Barbershop">
+<meta property="og:description" content="La agenda de tu barbería en el celular. Tus clientes apartan su lugar y tú ves el día completo.">
 <meta property="og:url" content="https://gabgari.github.io/barberia-app/">
-<meta property="og:image" content="https://gabgari.github.io/barberia-app/portada.jpg">
+<meta property="og:image" content="https://gabgari.github.io/barberia-app/portada.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Display;src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Texto;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--fondo:#0e0e0e;--hueso:#ede8df;--gris:#a39d92;--linea:#2f2d2a;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--fondo);color:var(--hueso);font:400 1.125rem/1.5 Texto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";display:block;height:6px;background:repeating-linear-gradient(120deg,#e5484d 0 14px,var(--hueso) 14px 28px,#8ea4ff 28px 42px)}
-main,footer{width:min(64rem,100% - 2.5rem);margin-inline:auto}
-main{padding-block:clamp(2.5rem,7vh,5rem)}
-h1{font:600 clamp(3.25rem,11vw,7.5rem)/.92 Display,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
-.intro{margin-top:1.25rem;max-width:34rem;color:var(--gris);font-size:1.25rem}
-video{display:block;width:100%;aspect-ratio:16/9;margin-top:clamp(2rem,5vh,3rem);border:1px solid var(--linea);background:var(--fondo)}
-ul{list-style:none;padding:0;margin-top:clamp(2rem,5vh,3rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem 2.5rem}
-li{color:var(--gris)}
-li strong{display:block;color:var(--hueso);font-weight:600}
-.boton{display:inline-flex;align-items:center;min-height:3.25rem;margin-top:clamp(2rem,5vh,3rem);padding:0 2rem;border-radius:99px;background:var(--hueso);color:var(--fondo);font-weight:600;text-decoration:none}
-.boton:hover{background:#fff}
-a:focus-visible,video:focus-visible{outline:2px solid #8ea4ff;outline-offset:3px}
-footer{padding-block:1.5rem 2.5rem;border-top:1px solid var(--linea);color:var(--gris);font-size:.95rem}
-footer a{color:inherit}
-</style>
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<header class="top">
+  <a class="name" href="#inicio">Administrador Barbershop</a>
+  <nav aria-label="Secciones"><a href="#video">Video</a><a href="#agendar">Pruébalo</a><a href="#agenda">Tu agenda</a></nav>
+</header>
+
 <main>
-  <h1>Tu barbería, sin libreta.</h1>
-  <p class="intro">Tus clientes agendan desde su celular y tú ves el día completo en una pantalla.</p>
-  <video controls playsinline preload="metadata" poster="portada.jpg" aria-label="Video de la app con voz, 37 segundos">
-    <source src="barberia.mp4" type="video/mp4">
-    <track kind="captions" src="subtitulos.vtt" srclang="es" label="Español">
-  </video>
+<section class="hero" id="inicio">
+  <h1 aria-label="Administrador Barbershop"><span class="over" aria-hidden="true">Administrador</span><span class="word" aria-hidden="true"><span>Barber</span><i id="gap"></i><span>shop</span></span></h1>
+  <div class="pole" id="pole"><img src="poste.webp" alt="" width="700" height="1000"><canvas aria-hidden="true"></canvas></div>
+  <div class="lead">
+    <p>Tus clientes apartan su lugar desde el celular. Tú ves el día completo.</p>
+    <div class="row"><a class="btn red" href="https://www.instagram.com/ggabgari/">Quiero emplearlo en mi barbería</a><a class="btn" href="https://barberia-xhua.onrender.com/">Entrar a mi barbería</a><a class="btn ghost" href="https://barberia-xhua.onrender.com/plataforma">Entrar como administrador</a></div>
+  </div>
+  <p class="hint">Arrastra el poste para girarlo</p>
+</section>
+
+<section class="film" id="video" aria-label="Video">
+  <div class="screen">
+    <video id="v" playsinline preload="metadata" poster="portada.jpg?v=2" aria-label="Video de Administrador Barbershop con voz y música">
+      <source src="barberia.mp4?v=2" type="video/mp4">
+      <track kind="captions" src="subtitulos.vtt?v=2" srclang="es" label="Español">
+    </video>
+    <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Ver con sonido</span></button>
+  </div>
+</section>
+
+<section class="book" id="agendar">
+  <div class="head"><h2>Así aparta su lugar tu cliente</h2><p>Hazlo tú. Elige y mira cómo se llena el boleto.</p></div>
+  <form id="form" novalidate>
+    <fieldset><legend>Barbero</legend><div class="opts" id="barbers"></div></fieldset>
+    <fieldset><legend>Servicio</legend><div class="opts" id="services"></div></fieldset>
+    <fieldset><legend>Hora, mañana</legend><div class="opts hours" id="hours"></div></fieldset>
+    <label class="field" for="who">Nombre<input id="who" maxlength="18" autocomplete="off" value="Andrés"></label>
+    <button class="btn light" id="go" type="submit">Apartar mi lugar</button>
+  </form>
+  <div class="stage">
+    <article class="ticket" id="ticket" aria-label="Boleto">
+      <div class="t-top"><span>Barbería Central</span><span id="t-state" aria-live="polite">Sin apartar</span></div>
+      <p class="t-hour" id="t-hour"></p>
+      <p class="t-date" id="t-date"></p>
+      <dl><div><dt>Cliente</dt><dd id="t-who"></dd></div><div><dt>Barbero</dt><dd id="t-barber"></dd></div><div><dt>Servicio</dt><dd id="t-service"></dd></div><div><dt>Total</dt><dd id="t-price"></dd></div></dl>
+      <div class="t-bar" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Apartado</span>
+    </article>
+    <a class="see" id="see" href="#agenda">Mira cómo le llega al dueño</a>
+  </div>
+</section>
+
+<section class="room" id="agenda">
+  <div class="head"><h2>Y así la ves tú</h2><p>Cada asiento es una hora. Toca uno.</p></div>
+  <div class="sums"><p><b id="s-n"></b> citas</p><p><b id="s-f"></b> libres</p><p><b id="s-m"></b> en el día</p></div>
+  <div class="seats" id="seats"></div>
+  <aside class="sheet" id="sheet" aria-live="polite" aria-label="Detalle de la cita"></aside>
+  <p class="note">Barbería, clientes y precios de ejemplo. Nada de lo que escribas se guarda.</p>
+</section>
+
+<section class="all">
+  <h2>También viene con</h2>
   <ul>
-    <li><strong>Agendan solos</strong>Barbero, día y hora. Sin crear cuenta.</li>
-    <li><strong>Reciben su boleto</strong>Desde ahí confirman, cambian o cancelan.</li>
-    <li><strong>Tú recuerdas la cita</strong>El mensaje de WhatsApp ya sale escrito.</li>
+    <li><b>Tu equipo</b>Invitas a cada barbero con un enlace. Cada quien ve sus citas.</li>
+    <li><b>Galería</b>Tus mejores cortes, en fotos que subes desde el celular.</li>
+    <li><b>Productos</b>Ceras, aceites y precios a la vista del cliente.</li>
+    <li><b>Mi corte</b>El cliente guarda cómo le gusta y su barbero lo lee antes de empezar.</li>
+    <li><b>Reglas del local</b>Tolerancia, pagos y lo que tú decidas, antes de agendar.</li>
+    <li><b>Sin tienda de apps</b>Se abre con un enlace y se instala en la pantalla de inicio.</li>
   </ul>
-  <a class="boton" href="https://gabgari.github.io/">Contactar a GabGari</a>
+</section>
+
+<section class="end">
+  <h2>Ponle tu nombre a la agenda</h2>
+  <a class="btn red big" href="https://www.instagram.com/ggabgari/">Quiero emplearlo en mi barbería</a>
+</section>
 </main>
-<footer>Hecho por <a href="https://github.com/gabgari">GabGari</a></footer>
+<footer><span>Administrador Barbershop</span><span>Hecho por <a href="https://gabgari.github.io/">GabGari</a></span></footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
