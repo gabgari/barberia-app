@@ -145,7 +145,7 @@ h1{top:92px;transform:none}
 .lead p{max-width:10em}
 .lead .btn{flex:1 1 100%}
 .hint{display:none}
-#play{padding:0;width:52px;min-height:52px;justify-content:center}
+#play{left:calc(50% - 27px);bottom:calc(50% - 26px);padding:0;width:52px;min-height:52px;justify-content:center}
 #play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .book{grid-template-columns:minmax(0,1fr)}
 .seats{grid-template-columns:50px repeat(3,minmax(0,1fr));gap:7px}
